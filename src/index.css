@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+@theme {
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --color-gaia-black: #0a0a0a;
+  --color-gaia-white: #fafafa;
+  --color-gaia-gray-100: #f5f5f5;
+  --color-gaia-gray-300: #d4d4d4;
+  --color-gaia-gray-500: #737373;
+  --color-gaia-gray-700: #404040;
+  --color-gaia-gray-900: #171717;
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  body {
+    @apply bg-gaia-black font-sans text-gaia-white antialiased;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+@layer utilities {
+  .section-screen {
+    @apply sticky top-0 h-dvh w-full shrink-0 isolate;
+  }
+
+  /* Каждая следующая секция наезжает поверх предыдущей */
+  #main-content > .section-screen:nth-child(1) {
+    z-index: 1;
+  }
+  #main-content > .section-screen:nth-child(2) {
+    z-index: 2;
+  }
+  #main-content > .section-screen:nth-child(3) {
+    z-index: 3;
+  }
+  #main-content > .section-screen:nth-child(4) {
+    z-index: 4;
+  }
+  #main-content > .section-screen:nth-child(5) {
+    z-index: 5;
+  }
+  #main-content > .section-screen:nth-child(6) {
+    z-index: 6;
+  }
+
+  #main-content > .section-screen:nth-child(n + 2) {
+    box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  .divider {
+    @apply border-gaia-gray-700/40;
+  }
+
+  .ease-luxury {
+    transition-timing-function: var(--ease-luxury);
+  }
+}
